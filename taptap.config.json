@@ -1,0 +1,13 @@
+{
+  "$comment": "TapTap 上架配置（不含任何密钥；登录态由 taptap-cli auth login 存在本机）。appId 在创建草稿后回填。",
+  "developerId": 555885,
+  "developerName": "弦梦工作室",
+  "appId": 1133783,
+  "appName": "滋滋烤肉铺",
+  "category": "casual",
+  "developerRole": "developer",
+  "packageType": "h5",
+  "screenOrientation": 1,
+  "h5Package": "h5.zip",
+  "createIdempotencyKey": "kao-rou-h5-create-1"
+}

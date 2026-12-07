@@ -1,0 +1,34 @@
+{
+  "name": "kao-rou",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "烤肉模拟器 - 自助烤肉店 H5 小游戏（浏览器 / TapTap H5）",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "pack": "node scripts/pack-h5.mjs",
+    "tap": "node scripts/taptap.mjs",
+    "tap:overview": "node scripts/taptap.mjs overview",
+    "tap:inspect": "node scripts/taptap.mjs inspect",
+    "tap:create": "node scripts/taptap.mjs create",
+    "tap:upload": "node scripts/taptap.mjs upload",
+    "tap:precheck": "node scripts/taptap.mjs precheck",
+    "tap:qr": "node scripts/taptap.mjs qr"
+  },
+  "dependencies": {
+    "phaser": "4.2.1"
+  },
+  "devDependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@taptap/cli": "^2026.12.1",
+    "playwright-core": "^1.65.2",
+    "typescript": "~5.9.3",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.0"
+  }
+}

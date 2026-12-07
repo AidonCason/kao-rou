@@ -1,0 +1,137 @@
+{
+  "stage": "ai-image-validate",
+  "rule": {
+    "id": "screenshot",
+    "label": "gameplay screenshot",
+    "generation_mode": "source_edit_only",
+    "source_requirement": "actual game capture supplied by the user or captured from the running game",
+    "model_operations": [
+      "crop",
+      "resize",
+      "format_conversion",
+      "compression"
+    ],
+    "reference_rules": [
+      "use the supplied real game capture as the source image",
+      "do not use text-to-image or image-to-image generation to create new gameplay content"
+    ],
+    "formats": [
+      "jpg",
+      "png"
+    ],
+    "tolerance": 0.01,
+    "max_file_size": 4194304,
+    "count_range": {
+      "min": 3
+    },
+    "dimensions": [
+      {
+        "min_width": 1280,
+        "min_height": 720,
+        "aspect_range": [
+          1.6,
+          2.6666666667
+        ]
+      },
+      {
+        "min_width": 720,
+        "min_height": 1280,
+        "aspect_range": [
+          0.375,
+          0.625
+        ]
+      }
+    ],
+    "consistent_aspect_ratio": true,
+    "content_constraints": [
+      "all screenshots must use the same aspect ratio as the first screenshot",
+      "must originate from actual in-game screens",
+      "the model must not invent gameplay scenes, UI, levels, or game states",
+      "the model may only crop, resize, convert format, or compress the supplied game capture"
+    ],
+    "prompt_rules": [
+      "preserve the actual game screen and its real gameplay state",
+      "only perform the listed source-preserving operations"
+    ],
+    "forbidden_elements": [
+      "invented gameplay",
+      "invented UI, levels, characters, items, or game states",
+      "new scene redraw or visual repaint"
+    ],
+    "negative_terms": [
+      "watermark",
+      "blurry",
+      "empty scene",
+      "malformed UI text",
+      "invented gameplay",
+      "new game state"
+    ]
+  },
+  "input": "store\\screenshots",
+  "valid": true,
+  "manual_checks": [
+    "all screenshots must use the same aspect ratio as the first screenshot",
+    "must originate from actual in-game screens",
+    "the model must not invent gameplay scenes, UI, levels, or game states",
+    "the model may only crop, resize, convert format, or compress the supplied game capture"
+  ],
+  "candidates": [
+    {
+      "path": "store\\screenshots\\01-start.png",
+      "name": "01-start.png",
+      "format": "png",
+      "width": 1440,
+      "height": 2560,
+      "file_size": 230654,
+      "valid": true,
+      "upload_command": "taptap-cli upload \"store\\screenshots\\01-start.png\" --app-id 1133783 --dev-id 555885 --idempotency-key \u003cstable-image-intent-key\u003e --yes"
+    },
+    {
+      "path": "store\\screenshots\\02-cooking.png",
+      "name": "02-cooking.png",
+      "format": "png",
+      "width": 1440,
+      "height": 2560,
+      "file_size": 484751,
+      "valid": true,
+      "upload_command": "taptap-cli upload \"store\\screenshots\\02-cooking.png\" --app-id 1133783 --dev-id 555885 --idempotency-key \u003cstable-image-intent-key\u003e --yes"
+    },
+    {
+      "path": "store\\screenshots\\03-ready.png",
+      "name": "03-ready.png",
+      "format": "png",
+      "width": 1440,
+      "height": 2560,
+      "file_size": 490372,
+      "valid": true,
+      "upload_command": "taptap-cli upload \"store\\screenshots\\03-ready.png\" --app-id 1133783 --dev-id 555885 --idempotency-key \u003cstable-image-intent-key\u003e --yes"
+    },
+    {
+      "path": "store\\screenshots\\04-burnt.png",
+      "name": "04-burnt.png",
+      "format": "png",
+      "width": 1440,
+      "height": 2560,
+      "file_size": 394417,
+      "valid": true,
+      "upload_command": "taptap-cli upload \"store\\screenshots\\04-burnt.png\" --app-id 1133783 --dev-id 555885 --idempotency-key \u003cstable-image-intent-key\u003e --yes"
+    },
+    {
+      "path": "store\\screenshots\\05-full.png",
+      "name": "05-full.png",
+      "format": "png",
+      "width": 1440,
+      "height": 2560,
+      "file_size": 715996,
+      "valid": true,
+      "upload_command": "taptap-cli upload \"store\\screenshots\\05-full.png\" --app-id 1133783 --dev-id 555885 --idempotency-key \u003cstable-image-intent-key\u003e --yes"
+    }
+  ],
+  "user_action_required": true,
+  "upload_pending": true,
+  "manifest_path": "store\\screenshots\\manifest.json",
+  "next_steps": [
+    "图片仅保存在本地，CLI 未上传或修改资料字段。",
+    "请先确认候选图；确认后再执行候选项中的 upload_command 上传到素材库。"
+  ]
+}
